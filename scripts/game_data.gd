@@ -126,6 +126,11 @@ const CORRUPTIONS := {
 	"shovelina": {"name": "Shovelina", "cls": "friendler", "speed": 2.8, "sight": 10.0, "hearing": 12.0, "detect_time": 6.0, "damage": 1, "min_floor": 5, "weight": 2.5},
 	"limlem": {"name": "Lim & Lem", "cls": "friendler", "speed": 6.0, "sight": 12.0, "hearing": 6.0, "detect_time": 0.0, "damage": 1, "min_floor": 5, "weight": 2.5},
 	"ghouliean": {"name": "Ghouliean", "cls": "friendler", "speed": 4.4, "sight": 12.0, "hearing": 10.0, "detect_time": 0.0, "damage": 0, "min_floor": 5, "weight": 2.5},
+	"pretcha": {"name": "Pretcha", "cls": "friendler", "speed": 3.2, "sight": 11.0, "hearing": 10.0, "detect_time": 8.0, "damage": 1, "min_floor": 5, "weight": 2.5},
+	# Fletterings: the deck's new "most public characters" class. Not in the spawn table yet, so these odds and stats are PLACEHOLDERS.
+	"glowley": {"name": "Glowley", "cls": "flettering", "speed": 3.4, "sight": 12.0, "hearing": 8.0, "detect_time": 8.0, "damage": 1, "min_floor": 15, "weight": 2.0},
+	"geordie": {"name": "Geordie", "cls": "flettering", "speed": 1.8, "sight": 6.0, "hearing": 5.0, "detect_time": 4.0, "damage": 1, "min_floor": 15, "weight": 2.0},
+	"clettai": {"name": "Clettai", "cls": "flettering", "speed": 3.0, "sight": 14.0, "hearing": 8.0, "detect_time": 10.0, "damage": 1, "min_floor": 15, "weight": 2.0},
 	"littay": {"name": "Littay", "cls": "friendler", "speed": 3.0, "sight": 12.0, "hearing": 10.0, "detect_time": 10.0, "damage": 1, "min_floor": 10, "weight": 2.5},
 	"minchei": {"name": "Minchei", "cls": "friendler", "speed": 2.6, "sight": 4.0, "hearing": 14.0, "detect_time": 12.0, "damage": 1, "min_floor": 5, "weight": 2.5},
 }
@@ -133,14 +138,14 @@ const CORRUPTIONS := {
 # The deck's table still has unfinished ("WIP") rows. They keep their share of the odds; until they exist, a WIP
 # roll spawns one of the finished Friendlers (any floor) as a stand-in. [min_floor, rarity]
 static func wip_rows() -> Array:
-	var rows: Array = [[5, 2.5]]
+	var rows: Array = []   # Ghouliean and Pretcha (the deck's "Scretcha") now fill the last two floor-5 WIP rows
 	for i in 8:
 		rows.append([0, 3.5])
 	for i in 10:
 		rows.append([0, 4.55])
 	return rows
 
-const WIP_STAND_INS := ["dreina", "shovelina", "limlem", "minchei", "littay", "ghouliean"]
+const WIP_STAND_INS := ["dreina", "shovelina", "limlem", "minchei", "littay", "ghouliean", "pretcha"]
 
 # Short alarm text shown by the monster warning.
 const WARNINGS := {
@@ -155,6 +160,10 @@ const WARNINGS := {
 	"shovelina": "SHOVELINA is digging toward you - keep moving!",
 	"limlem": "LIM & LEM - do not get close to them!",
 	"ghouliean": "Ghouliean is around - he is harmless and runs from you.",
+	"pretcha": "PRETCHA is clawing the walls - patch Sonium leaks fast or the floor floods!",
+	"glowley": "GLOWLEY is searching for his brother in the dark!",
+	"geordie": "GEORDIE is slowly roaming - watch the corners!",
+	"clettai": "CLETTAI is flying overhead!",
 	"littay": "LITTAY is roaming - he drags people to the darkest part of the map!",
 	"minchei": "MINCHEI is roaming - she can drag you to a Fatal!",
 }
@@ -223,6 +232,30 @@ const RESEARCH := {
 		{"ev": "close", "goal": 5, "text": "Get within 3 m of Ghouliean five times before he bolts"},
 		{"ev": "found", "goal": 25, "text": "Find Corrupted Ghouliean twenty-five times"}],
 		"cost_jars": 0, "reward": "title", "reward_text": "Title: Ghoul Whisperer + a guide to the Ghouliean Protocol"},
+	"pretcha": {"tasks": [
+		{"ev": "found", "goal": 10, "text": "Find Corrupted Pretcha ten times"},
+		{"ev": "follow", "goal": 30, "text": "Follow Corrupted Pretcha for half a minute (within 5 m)"},
+		{"ev": "patched", "goal": 5, "text": "Patch five Sonium leaks"},
+		{"ev": "chased", "goal": 60, "text": "Get chased by Corrupted Pretcha for a whole minute"}],
+		"cost_jars": 0, "reward": "title", "reward_text": "Title: Leak Fixer + a guide on Pretcha's claws"},
+	"glowley": {"tasks": [
+		{"ev": "found", "goal": 10, "text": "Find Corrupted Glowley ten times"},
+		{"ev": "follow", "goal": 30, "text": "Follow Corrupted Glowley for half a minute (within 5 m)"},
+		{"ev": "chased", "goal": 30, "text": "Get chased by Corrupted Glowley for half a minute"},
+		{"ev": "chased_long", "goal": 60, "text": "Get chased by Corrupted Glowley for a whole minute"}],
+		"cost_jars": 0, "reward": "title", "reward_text": "Title: Glowley Scholar + a guide"},
+	"geordie": {"tasks": [
+		{"ev": "found", "goal": 10, "text": "Find Corrupted Geordie ten times"},
+		{"ev": "follow", "goal": 30, "text": "Follow Corrupted Geordie for half a minute (within 5 m)"},
+		{"ev": "chased", "goal": 30, "text": "Get chased by Corrupted Geordie for half a minute"},
+		{"ev": "chased_long", "goal": 60, "text": "Get chased by Corrupted Geordie for a whole minute"}],
+		"cost_jars": 0, "reward": "title", "reward_text": "Title: Geordie Scholar + a guide"},
+	"clettai": {"tasks": [
+		{"ev": "found", "goal": 10, "text": "Find Corrupted Clettai ten times"},
+		{"ev": "follow", "goal": 30, "text": "Follow Corrupted Clettai for half a minute (within 5 m)"},
+		{"ev": "chased", "goal": 30, "text": "Get chased by Corrupted Clettai for half a minute"},
+		{"ev": "chased_long", "goal": 60, "text": "Get chased by Corrupted Clettai for a whole minute"}],
+		"cost_jars": 0, "reward": "title", "reward_text": "Title: Clettai Scholar + a guide"},
 	"littay": {"tasks": [
 		{"ev": "found", "goal": 10, "text": "Find Corrupted Littay ten times"},
 		{"ev": "follow", "goal": 30, "text": "Follow Corrupted Littay for half a minute (within 5 m)"},

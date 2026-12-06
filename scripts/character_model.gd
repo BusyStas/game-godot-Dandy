@@ -23,6 +23,10 @@ const HEAD_SPEC := {
 	"minchei": [0.0024, 210, 115, 0.0],
 	"littay": [0.0024, 215, 110, 0.0],
 	"ghouliean": [0.0024, 215, 110, 0.0],
+	"pretcha": [0.0024, 215, 110, 0.0],
+	"glowley": [0.0024, 215, 110, 0.0],
+	"geordie": [0.0024, 215, 110, 0.0],
+	"clettai": [0.0024, 225, 110, 0.0],
 }
 
 # kind -> pixel positions (column, row) of the two eyes in the head texture, used for the red Corruption glow
@@ -42,6 +46,10 @@ const EYES := {
 	"minchei": [Vector2(85, 110), Vector2(150, 110)],
 	"littay": [Vector2(80, 105), Vector2(140, 105)],
 	"ghouliean": [Vector2(82, 100), Vector2(138, 100)],
+	"pretcha": [Vector2(80, 115), Vector2(140, 115)],
+	"glowley": [Vector2(85, 110), Vector2(135, 110)],
+	"geordie": [Vector2(80, 120), Vector2(140, 120)],
+	"clettai": [Vector2(85, 105), Vector2(135, 105)],
 }
 
 # body styles: torso, stripes (or null), belt, pants, arm, cuff, arm stripe, extra
@@ -57,6 +65,10 @@ const BODY_STYLES := {
 	"littay": {"torso": Color(0.35, 0.35, 0.35), "stripe": null, "belt": null, "pants": Color(0.25, 0.45, 0.85), "arm": Color(0.9, 0.55, 0.2), "cuff": Color(0.9, 0.55, 0.2), "arm_stripe": false},
 	"minchei": {"torso": Color(0.75, 0.45, 0.6), "stripe": null, "belt": null, "pants": Color(0.72, 0.85, 0.7), "arm": Color(0.55, 0.5, 0.75), "cuff": Color(0.55, 0.5, 0.75), "arm_stripe": false},
 	"ghouliean": {"torso": Color(0.9, 0.93, 0.97), "stripe": null, "belt": null, "pants": Color(0.82, 0.86, 0.93), "arm": Color(0.9, 0.93, 0.97), "cuff": Color(0.7, 0.78, 0.9), "arm_stripe": false},
+	"pretcha": {"torso": Color(0.78, 0.85, 0.9), "stripe": null, "belt": null, "pants": Color(0.05, 0.6, 0.65), "arm": Color(0.78, 0.85, 0.9), "cuff": Color(0.98, 0.75, 0.6), "arm_stripe": false},
+	"glowley": {"torso": Color(0.3, 0.55, 0.95), "stripe": null, "belt": Color.WHITE, "pants": Color(0.35, 0.35, 0.38), "arm": Color(0.3, 0.55, 0.95), "cuff": Color(1.0, 0.95, 0.1), "arm_stripe": false},
+	"geordie": {"torso": Color(0.5, 0.78, 0.45), "stripe": null, "belt": null, "pants": Color(0.35, 0.55, 0.3), "arm": Color(0.45, 0.7, 0.4), "cuff": Color(0.2, 0.4, 0.2), "arm_stripe": false},
+	"clettai": {"torso": Color(0.88, 0.7, 0.85), "stripe": null, "belt": null, "pants": Color(0.8, 0.88, 0.92), "arm": Color(0.88, 0.7, 0.85), "cuff": Color(0.98, 0.85, 0.7), "arm_stripe": false},
 	"bolten": {"torso": Color(0.8, 0.02, 0.02), "stripe": Color.BLACK, "belt": Color.BLACK, "pants": Color(0.8, 0.02, 0.02), "arm": Color(0.8, 0.02, 0.02), "cuff": Color(1.0, 0.9, 0.1), "arm_stripe": false},
 }
 
@@ -302,6 +314,14 @@ static func _texture(kind: String) -> ImageTexture:
 			img = _draw_littay()
 		"ghouliean":
 			img = _draw_ghouliean()
+		"pretcha":
+			img = _draw_pretcha()
+		"glowley":
+			img = _draw_glowley()
+		"geordie":
+			img = _draw_geordie()
+		"clettai":
+			img = _draw_clettai()
 		_:
 			img = _draw_rencha()
 	img.generate_mipmaps()
@@ -536,6 +556,61 @@ static func _draw_ghouliean() -> Image:
 	_eye(img, 82, 100, 20, 24)
 	_eye(img, 138, 100, 20, 24)
 	_poly(img, PackedVector2Array([Vector2(90, 150), Vector2(112, 140), Vector2(132, 150), Vector2(112, 160)]), Color(0.25, 0.25, 0.35))
+	return img
+
+
+## Pretcha: a peach cat head with pointed pink-lined ears, a wobbly mouth and paint splotches.
+static func _draw_pretcha() -> Image:
+	var img := _new(220, 230)
+	_poly(img, PackedVector2Array([Vector2(35, 90), Vector2(40, 10), Vector2(100, 55)]), Color(0.95, 0.72, 0.6))
+	_poly(img, PackedVector2Array([Vector2(185, 90), Vector2(180, 10), Vector2(120, 55)]), Color(0.95, 0.72, 0.6))
+	_poly(img, PackedVector2Array([Vector2(48, 75), Vector2(50, 30), Vector2(85, 58)]), Color(0.85, 0.65, 0.75))
+	_poly(img, PackedVector2Array([Vector2(172, 75), Vector2(170, 30), Vector2(135, 58)]), Color(0.85, 0.65, 0.75))
+	_ellipse(img, 110, 130, 80, 78, Color(0.98, 0.78, 0.65))
+	_eye(img, 80, 115, 19, 21)
+	_eye(img, 140, 115, 19, 21)
+	_ellipse(img, 70, 160, 10, 9, Color(0.3, 0.85, 0.4))
+	_poly(img, PackedVector2Array([Vector2(90, 168), Vector2(110, 158), Vector2(130, 168), Vector2(110, 180)]), Color(0.3, 0.2, 0.2))
+	return img
+
+
+## Glowley: a yellow five-pointed star with big eyes.
+static func _draw_glowley() -> Image:
+	var img := _new(220, 230)
+	var pts := PackedVector2Array()
+	for i in 10:
+		var a := -PI / 2.0 + TAU * i / 10.0
+		var r := 108.0 if i % 2 == 0 else 48.0
+		pts.append(Vector2(110.0 + cos(a) * r, 118.0 + sin(a) * r))
+	_poly(img, pts, Color(1.0, 0.92, 0.1))
+	_eye(img, 85, 110, 18, 20)
+	_eye(img, 135, 110, 18, 20)
+	_poly(img, PackedVector2Array([Vector2(95, 150), Vector2(125, 150), Vector2(110, 164)]), Color.BLACK)
+	return img
+
+
+## Geordie: a green crystal bunny with a square head and tall square ears.
+static func _draw_geordie() -> Image:
+	var img := _new(220, 230)
+	_rrect(img, 40, 5, 38, 90, 6.0, Color(0.2, 0.4, 0.15))
+	_rrect(img, 142, 5, 38, 90, 6.0, Color(0.2, 0.4, 0.15))
+	_rrect(img, 25, 70, 170, 140, 10.0, Color(0.45, 0.72, 0.4))
+	_eye(img, 80, 120, 20, 18)
+	_eye(img, 140, 120, 20, 18)
+	_poly(img, PackedVector2Array([Vector2(75, 165), Vector2(145, 165), Vector2(110, 190)]), Color.BLACK)
+	return img
+
+
+## Clettai: a fluffy grey cloud of hair around a pale face.
+static func _draw_clettai() -> Image:
+	var img := _new(220, 230)
+	for i in 14:
+		var a := TAU * i / 14.0
+		_ellipse(img, 110.0 + cos(a) * 70.0, 100.0 + sin(a) * 62.0, 38, 38, Color(0.82, 0.82, 0.84))
+	_ellipse(img, 110, 112, 62, 70, Color(0.94, 0.94, 0.95))
+	_eye(img, 85, 105, 17, 20)
+	_eye(img, 135, 105, 17, 20)
+	_ellipse(img, 110, 160, 14, 18, Color(0.2, 0.2, 0.25))
 	return img
 
 

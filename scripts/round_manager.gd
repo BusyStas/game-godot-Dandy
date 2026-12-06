@@ -319,7 +319,7 @@ func research_event(kind: String, ev: String, amount := 1.0, set_max := false) -
 		var before: float = rec["p"][i]
 		if before >= goal:
 			return
-		var amt := amount * research_mult
+		var amt := amount * maxf(research_mult, 3.0 if loadout["character"] == "shovelina" else 1.0)   # deck: with Shovelina, research is about 3x faster
 		rec["p"][i] = minf(maxf(before, amt) if set_max else before + amt, goal)
 		if rec["p"][i] >= goal:
 			notice.emit("Research: %s - task %d done!" % [GameData.CORRUPTIONS[kind]["name"], i + 1])

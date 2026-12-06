@@ -265,6 +265,14 @@ func _physics_process(delta: float) -> void:
 				var r := _limlem(dist, now)
 				target = r[0]
 				speed = r[1]
+			"pretcha":
+				var r := _minchei(dist, now)   # roams and feels for noise; her real threat is the leaks she claws
+				target = r[0]
+				speed = r[1]
+			"glowley", "geordie", "clettai":
+				var r := _minchei(dist, now)   # PLACEHOLDER: roam, listen, then chase (their special abilities are not built yet)
+				target = r[0]
+				speed = r[1]
 			"ghouliean":
 				var r := _ghouliean(dist, now)
 				target = r[0]
@@ -277,6 +285,8 @@ func _physics_process(delta: float) -> void:
 				var r := _minchei(dist, now)
 				target = r[0]
 				speed = r[1]
+	if kind == "pretcha":
+		_pretcha_claw(delta, now)   # leaks keep running even while she is stunned
 	_stare_update(dist, now)
 	if _stare_with != null and not stunned:
 		var r := _stare_move()
@@ -346,7 +356,7 @@ func _check_sight(dist: float) -> void:
 			RoundManager.apply_slow()
 			if now >= _chase_until:
 				_chase_until = now + CHASE_SECONDS
-		"bolten", "cybot", "dreina", "shovelina", "minchei", "littay":
+		"bolten", "cybot", "dreina", "shovelina", "minchei", "littay", "pretcha", "glowley", "geordie", "clettai":
 			if now >= _chase_until:
 				_chase_until = now + float(_stats["detect_time"])   # deck: detection time = how long it keeps chasing after losing you
 
@@ -375,6 +385,7 @@ func _track_research(delta: float, dist: float, now: float) -> void:
 	var chasing := _is_chasing(dist)
 	if chasing:
 		RoundManager.research_event(kind, "chased", delta)
+		RoundManager.research_event(kind, "chased_long", delta)
 		if kind == "rencha" and RoundManager.slow_factor < 1.0:
 			RoundManager.research_event(kind, "chased_slowed", delta)
 		if kind == "sonia" and not _was_chasing:
@@ -579,6 +590,70 @@ func _limlem(dist: float, now: float) -> Array:
 	if now < _chase_until and from_home < 7.0:
 		return [_player.global_position, float(_stats["speed"])]
 	return [_home, 3.0]
+
+
+## Pretcha claws the walls: every so often a Sonium leak opens somewhere. Stand next to it for a few seconds to patch it,
+## or when any leak has been open for LEAK_FLOOD_SECONDS the whole floor floods and everyone is mutated.
+const LEAK_FLOOD_SECONDS := 60.0
+const LEAK_PATCH_SECONDS := 3.0
+var _next_leak := 0.0
+var _leaks: Array = []   # {"node": Node3D, "born": float, "patch": float}
+
+
+func _pretcha_claw(delta: float, now: float) -> void:
+	if _next_leak == 0.0:
+		_next_leak = now + 20.0
+	if now >= _next_leak and _leaks.size() < 4:
+		_next_leak = now + randf_range(25.0, 40.0)
+		_make_leak(now)
+	for lk in _leaks.duplicate():
+		var node: Node3D = lk["node"]
+		var d := Vector2(node.global_position.x - _player.global_position.x, node.global_position.z - _player.global_position.z).length()
+		if d < 2.5:
+			lk["patch"] += delta
+			if lk["patch"] >= LEAK_PATCH_SECONDS:
+				_leaks.erase(lk)
+				node.queue_free()
+				RoundManager.research_event("pretcha", "patched")
+				RoundManager.notice.emit("Sonium leak patched!")
+				continue
+		else:
+			lk["patch"] = maxf(0.0, lk["patch"] - delta)
+		if now - float(lk["born"]) > LEAK_FLOOD_SECONDS:
+			RoundManager.kill_player("The floor flooded with Sonium")
+			return
+
+
+func _make_leak(now: float) -> void:
+	var b: Rect2 = bounds
+	var side := randi() % 4
+	var pos := Vector3(randf_range(b.position.x + 2.0, b.end.x - 2.0), 0.9, randf_range(b.position.y + 2.0, b.end.y - 2.0))
+	match side:
+		0: pos.z = b.position.y + 0.15
+		1: pos.z = b.end.y - 0.15
+		2: pos.x = b.position.x + 0.15
+		_: pos.x = b.end.x - 0.15
+	var leak := MeshInstance3D.new()
+	var sm := SphereMesh.new()
+	sm.radius = 0.5
+	sm.height = 1.0
+	leak.mesh = sm
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color(0.05, 0.0, 0.1)
+	mat.emission_enabled = true
+	mat.emission = Color(0.4, 0.0, 0.6)
+	leak.material_override = mat
+	leak.scale = Vector3(0.7, 1.4, 0.4) if side < 2 else Vector3(0.4, 1.4, 0.7)
+	get_parent().add_child(leak)
+	leak.global_position = pos
+	_leaks.append({"node": leak, "born": now, "patch": 0.0})
+	RoundManager.notice.emit("Pretcha clawed the wall - a Sonium LEAK! Stand next to it to patch it, or the floor floods!")
+
+
+func _exit_tree() -> void:
+	for lk in _leaks:
+		if is_instance_valid(lk["node"]):
+			lk["node"].queue_free()
 
 
 ## Ghouliean is a wimp: he bolts from anyone who gets close, and wanders when nobody is near.

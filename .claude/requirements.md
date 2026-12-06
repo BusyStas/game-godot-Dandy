@@ -1,5 +1,5 @@
 
-# get latest here: https://docs.google.com/presentation/d/1SN0quesu7F6EFkFNrn4G97AoUU_rhAo0Q65-qJgfKSs/edit (last synced 2026-11-15, deck modified 22:28 UTC)
+# get latest here: https://docs.google.com/presentation/d/1SN0quesu7F6EFkFNrn4G97AoUU_rhAo0Q65-qJgfKSs/edit (last synced 2026-12-06, deck modified 2026-12-03 23:59 UTC)
 # when he changes this presentation - update this file. 
 
 
@@ -288,3 +288,11 @@ Source: deck modified 2026-11-15 22:28 UTC. Supersedes the matching items in sec
 - New Friendler Ghouliean: harmless (damage 0), flees from anyone within about 9 m, appears from floor 5 (replaces a WIP row), has Corrupted art and placeholder research tasks.
 - The lobby mirror shows the selected character's body and head.
 - NOT implemented: lore relationships as targeting (e.g. Sonia hitting certain friends harder), multiplayer, better map art.
+
+## 19. Deck update 6 (deck re-read 2026-12-06, 47 slides, modified 2026-12-03)
+- New Friendler **Pretcha** (a cat, the cast's painter; the spawn table calls her "Scretcha", a typo). Her clawing opens Sonium leaks in the walls: stand within 2.5 m of a leak for 3 s to patch it; if any leak stays open 60 s the floor floods and everyone is mutated (run over). Timings are PLACEHOLDERS. She fills the last floor-5 WIP row.
+- New class **Fletterings** ("the most public characters"): Glowley (star, Littay's brother), Geordie (crystal bunny, slow, ambushes at corners), Clettai (cloud, flies above), Glessa (beaker, smashed by Sonia and Ivina; lore only, not a spawn). Four more are "???" in the deck. The deck's spawn table does not list them, so they spawn from floor 15 as PLACEHOLDERS that roam, listen and chase like Minchei. Their special abilities are NOT built (Glowley's light bulbs / darkening, Geordie's corner ambush, Clettai flying and grabbing loose things). Their stats and research tasks are placeholders. Corrupted art and head PNGs added.
+- Playing Shovelina makes research quests finish about 3x faster (deck: "with her, research quests finish at around triple the pace"); the Shovelina research reward still gives it too.
+- The deck now spells Shovelina "Chovelina" on her own slide and Ghouliean's; the stats slide still says Shovelina, so the code keeps Shovelina.
+- Lore only (no code): Ivina's limbs were mutated, but the ones she gave Minchei stayed unbroken; Chovelina gifted Ghouliean his uniform; Lim & Lem are friends with Ghouliean.
+- Bugs slides unchanged (models, Minchei drag fix, better maps). Maps are still plain boxes.
